@@ -59,11 +59,10 @@ class MainActivity : ComponentActivity() {
 
     private fun getSavedTheme(): AppColorTheme {
         val prefs = getSharedPreferences("notifysound_settings", MODE_PRIVATE)
-        val name = prefs.getString("color_theme", AppColorTheme.PURPLE.name)
-            ?: AppColorTheme.PURPLE.name
-        return try { AppColorTheme.valueOf(name) } catch (e: Exception) { AppColorTheme.PURPLE }
+        val name = prefs.getString("color_theme", AppColorTheme.MONO.name)
+            ?: AppColorTheme.MONO.name
+        return try { AppColorTheme.valueOf(name) } catch (e: Exception) { AppColorTheme.MONO }
     }
-
     private fun saveTheme(theme: AppColorTheme) {
         getSharedPreferences("notifysound_settings", MODE_PRIVATE)
             .edit().putString("color_theme", theme.name).apply()
@@ -320,6 +319,7 @@ fun HomeScreen(
     onDarkThemeToggle: (Boolean) -> Unit,
 ) {
     val primary = MaterialTheme.colorScheme.primary
+    val headerColor = if (darkTheme) Color(0xFF1A1A1A) else primary
     val scrollState = rememberScrollState()
 
     Column(modifier = Modifier.fillMaxSize()) {
@@ -328,7 +328,7 @@ fun HomeScreen(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(primary)
+                .background(headerColor)
                 .padding(top = 52.dp, start = 24.dp, end = 24.dp, bottom = 36.dp)
         ) {
             Column {
@@ -636,21 +636,19 @@ fun HomeScreen(
                                 horizontalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
                                 AppColorTheme.values().forEach { theme ->
+                                    val isMono = theme == AppColorTheme.MONO
+
                                     Box(
                                         modifier = Modifier
                                             .size(36.dp)
                                             .clip(CircleShape)
                                             .background(theme.seed)
-                                            .clickable { onThemeSelected(theme) }
-                                            .then(
-                                                if (selectedTheme == theme)
-                                                    Modifier.border(
-                                                        3.dp,
-                                                        Color.White,
-                                                        CircleShape
-                                                    )
-                                                else Modifier
-                                            ),
+                                            .border(
+                                                width = if (selectedTheme == theme) 3.dp else if (isMono) 1.dp else 0.dp,
+                                                color = if (selectedTheme == theme) Color.White else Color.Gray.copy(alpha = 0.5f),
+                                                shape = CircleShape
+                                            )
+                                            .clickable { onThemeSelected(theme) },
                                         contentAlignment = Alignment.Center
                                     ) {
                                         if (selectedTheme == theme) {

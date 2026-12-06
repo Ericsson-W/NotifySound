@@ -11,7 +11,9 @@ enum class AppColorTheme(
     BLUE("Blue", Color(0xFF2563EB)),
     GREEN("Green", Color(0xFF059669)),
     ORANGE("Orange", Color(0xFFEA580C)),
-    PINK("Pink", Color(0xFFDB2777));
+    PINK("Pink", Color(0xFFDB2777)),
+
+    MONO("Mono", Color(0xFF111111));
 
     val colorScheme get() = when (this) {
         PURPLE -> lightColorScheme(
@@ -63,6 +65,10 @@ enum class AppColorTheme(
             onSecondary = Color.White,
             secondaryContainer = Color(0xFFFBCFE8),
             onSecondaryContainer = Color(0xFF831843),
+        )
+        MONO -> lightColorScheme(
+            primary = Color(0xFF111111),
+            onPrimary = Color.White,
         )
     }
 }
