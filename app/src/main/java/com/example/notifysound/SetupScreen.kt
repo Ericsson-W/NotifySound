@@ -41,7 +41,7 @@ fun SetupScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val prefs = remember {
         context.getSharedPreferences(
-            "notifysound_setup",
+            "NotiWizz_setup",
             android.content.Context.MODE_PRIVATE
         )
     }
@@ -74,7 +74,7 @@ fun SetupScreen(modifier: Modifier = Modifier) {
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 "Follow the steps below for each app. " +
-                        "NotifySound will automatically confirm once each app is configured.",
+                        "NotiWizz will automatically confirm once each app is configured.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -120,7 +120,7 @@ fun SetupScreen(modifier: Modifier = Modifier) {
                         )
                         Text(
                             text = if (allSetUp)
-                                "NotifySound is fully active"
+                                "NotiWizz is fully active"
                             else
                                 "Complete the steps below",
                             style = MaterialTheme.typography.bodySmall,
@@ -274,7 +274,7 @@ fun SetupScreen(modifier: Modifier = Modifier) {
                         if (isSetUp)
                             "Configured. You can reopen settings anytime to change notification behaviour."
                         else
-                            "NotifySound will automatically confirm once you've silenced the sound.",
+                            "NotiWizz will automatically confirm once you've silenced the sound.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -303,7 +303,7 @@ fun SetupScreen(modifier: Modifier = Modifier) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         "Android doesn't allow apps to change each other's notification " +
-                                "sounds directly. By silencing the app yourself, NotifySound can " +
+                                "sounds directly. By silencing the app yourself, NotiWizz can " +
                                 "then play the right sound for each person — custom sounds for " +
                                 "people in your profiles, and your default sound for everyone else.",
                         style = MaterialTheme.typography.bodySmall

@@ -69,10 +69,10 @@ class NotificationListener : NotificationListenerService() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "NotifySound Service",
+                "NotiWizz Service",
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "Keeps NotifySound running in the background"
+                description = "Keeps NotiWizz running in the background"
                 setShowBadge(false)
                 setSound(null, null)
             }
@@ -87,7 +87,7 @@ class NotificationListener : NotificationListenerService() {
             applicationContext, 0, intent, PendingIntent.FLAG_IMMUTABLE
         )
         return NotificationCompat.Builder(applicationContext, CHANNEL_ID)
-            .setContentTitle("NotifySound is active")
+            .setContentTitle("NotiWizz is active")
             .setContentText("Listening for notifications")
             .setSmallIcon(R.drawable.ic_notification)
             .setContentIntent(pendingIntent)

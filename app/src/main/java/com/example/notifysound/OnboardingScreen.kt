@@ -33,7 +33,7 @@ fun OnboardingScreen(
     val context = LocalContext.current
     val prefs = remember {
         context.getSharedPreferences(
-            "notifysound_setup",
+            "NotiWizz_setup",
             Context.MODE_PRIVATE
         )
     }
@@ -76,7 +76,7 @@ fun OnboardingScreen(
         Spacer(modifier = Modifier.height(32.dp))
 
         Text(
-            "NotifySound",
+            "NotiWizz",
             style = MaterialTheme.typography.headlineLarge,
             color = MaterialTheme.colorScheme.primary
         )
@@ -132,7 +132,7 @@ fun OnboardingScreen(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    "NotifySound needs permission to listen to notifications " +
+                    "NotiWizz needs permission to listen to notifications " +
                             "so it can play the right sound for each person.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -185,7 +185,7 @@ fun OnboardingScreen(
 
                 if (!hasPermission) {
                     Text(
-                        "Tap the button below, find NotifySound in the list, " +
+                        "Tap the button below, find NotiWizz in the list, " +
                                 "and toggle it on.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -235,7 +235,7 @@ fun OnboardingScreen(
 
                 Text(
                     "Silence each app's notification sound. " +
-                            "NotifySound will play the right sound for each person instead.",
+                            "NotiWizz will play the right sound for each person instead.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -393,7 +393,7 @@ fun AppSetupCard(
             } else {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    "Notification sound silenced — NotifySound is active for ${app.label}",
+                    "Notification sound silenced — NotiWizz is active for ${app.label}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -409,10 +409,10 @@ fun sendTestForApp(context: Context, packageName: String) {
             try {
                 val intent = Intent(Intent.ACTION_SENDTO).apply {
                     data = Uri.parse("mailto:")
-                    putExtra(Intent.EXTRA_SUBJECT, "NotifySound Test")
+                    putExtra(Intent.EXTRA_SUBJECT, "NotiWizz Test")
                     putExtra(
                         Intent.EXTRA_TEXT,
-                        "This is a test email to verify NotifySound setup. " +
+                        "This is a test email to verify NotiWizz setup. " +
                                 "You can delete this."
                     )
                 }
