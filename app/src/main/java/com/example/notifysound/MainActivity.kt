@@ -153,6 +153,29 @@ class MainActivity : ComponentActivity() {
                 var showOnboarding by remember { mutableStateOf(isFirstLaunch()) }
                 var showSoundLibrary by remember { mutableStateOf(false) }
 
+                val onHome = !showOnboarding && !showSetupScreen &&
+                        !showProfilesScreen && !showSoundLibrary
+
+                SideEffect {
+                    val lightIcons = darkTheme || onHome   // true = white icons
+                    enableEdgeToEdge(
+                        statusBarStyle = if (lightIcons)
+                            androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+                        else
+                            androidx.activity.SystemBarStyle.light(
+                                android.graphics.Color.TRANSPARENT,
+                                android.graphics.Color.TRANSPARENT
+                            ),
+                        navigationBarStyle = if (darkTheme)
+                            androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+                        else
+                            androidx.activity.SystemBarStyle.light(
+                                android.graphics.Color.TRANSPARENT,
+                                android.graphics.Color.TRANSPARENT
+                            )
+                    )
+                }
+
                 var activeRulesCount by remember { mutableStateOf(0) }
                 var lastTriggeredContact by remember { mutableStateOf("") }
                 var lastTriggeredSound by remember { mutableStateOf("") }

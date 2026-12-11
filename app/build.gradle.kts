@@ -18,9 +18,9 @@ android {
 
     defaultConfig {
         applicationId = "com.notiwizz.app"
-        minSdk = 23
-        targetSdk = 34
-        versionCode = 1
+        minSdk = 24
+        targetSdk = 36
+        versionCode = 2
         versionName = "1.0"
     }
 

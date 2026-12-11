@@ -219,7 +219,7 @@ class NotificationListener : NotificationListenerService() {
             mp.setVolume(volumeRatio, volumeRatio)
             mp.start()
             currentPlayer = mp
-            Log.d("NotifySound", "Playing: $soundFileName at volume $volumeRatio")
+            log("Playing: $soundFileName at volume $volumeRatio")
         } catch (e: Exception) {
             Log.e("NotifySound", "Sound failed: ${e.message}")
             customSoundPlaying = false
@@ -230,7 +230,7 @@ class NotificationListener : NotificationListenerService() {
         serviceScope.launch {
             delay(150)
             if (customSoundPlaying) {
-                Log.d("NotifySound", "Custom sound active — skipping default")
+                log("Custom sound active — skipping default")
                 return@launch
             }
             try {
@@ -483,6 +483,9 @@ class NotificationListener : NotificationListenerService() {
         if (sbn.postTime < listenerConnectedTime) return
         if (isSummaryNotification(sbn)) return
 
+        if (sbn.notification.flags and Notification.FLAG_ONGOING_EVENT != 0) return
+        if (sbn.notification.category == Notification.CATEGORY_PROGRESS) return
+
         val identifier = getNotificationIdentifier(sbn)
 
         // Telegram: skip group summary (identifier == group name only, no sender)
@@ -650,8 +653,13 @@ class NotificationListener : NotificationListenerService() {
                 playCustomSound(matched.soundFileName)
             }
             else {
-                log("No match → default sound")
-                playDefaultNotificationSound()
+                val ranking = NotificationListenerService.Ranking()
+                val importance = if (currentRanking.getRanking(sbn.key, ranking))
+                    ranking.importance else NotificationManager.IMPORTANCE_DEFAULT
+                if (importance >= NotificationManager.IMPORTANCE_DEFAULT) {
+                    log("No match → default sound")
+                    playDefaultNotificationSound()
+                }
             }
         }
     }

@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "NotifySound"
+rootProject.name = "NotiWizz"
 include(":app")

@@ -7,13 +7,12 @@ enum class AppColorTheme(
     val label: String,
     val seed: Color
 ) {
-    PURPLE("Purple", Color(0xFF7C3AED)),
-    BLUE("Blue", Color(0xFF2563EB)),
-    GREEN("Green", Color(0xFF059669)),
-    ORANGE("Orange", Color(0xFFEA580C)),
+    MONO("Mono", Color(0xFF111111)),
     PINK("Pink", Color(0xFFDB2777)),
-
-    MONO("Mono", Color(0xFF111111));
+    ORANGE("Orange", Color(0xFFEA580C)),
+    GREEN("Green", Color(0xFF059669)),
+    BLUE("Blue", Color(0xFF2563EB)),
+    PURPLE("Purple", Color(0xFF7C3AED));
 
     val colorScheme get() = when (this) {
         PURPLE -> lightColorScheme(
